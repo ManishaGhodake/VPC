@@ -1,0 +1,125 @@
+What is VPC?
+
+VPC (Virtual Private Cloud) is a logically isolated virtual network in AWS where we can launch AWS resources such as EC2 instances, databases, and applications.
+
+In simple words, VPC is like our own private network in AWS.
+
+We can control:
+
+IP address ranges.
+
+Public and private subnets.
+
+Internet connectivity.
+
+Network security.
+
+Routing between networks.
+
+Important components of VPC
+
+1. CIDR Block
+CIDR defines the IP address range of a VPC
+
+2. Subnet
+A subnet is a smaller network inside a VPC.
+
+3. Internet Gateway (IGW)
+Connects a VPC to the internet.
+
+Allows internet communication for resources with appropriate routing and security configuration.
+
+Attached to the VPC.
+
+4. NAT Gateway
+Allows resources in a private subnet to access the internet.
+
+Prevents unsolicited internet connections from directly reaching private instances.
+Usually placed in a public subnet.
+
+5. Route Table
+A route table decides where network traffic should go.
+
+6. Security Group
+Works as a virtual firewall for EC2 instances.
+
+Controls inbound and outbound traffic.
+
+Stateful firewall.
+
+7. Network ACL (NACL)
+Works as a firewall at the subnet level.
+
+Controls inbound and outbound traffic.
+
+Stateless firewall.
+Supports allow and deny rules.
+
+How to create a VPC in AWS
+Login to AWS Console.
+
+Search for VPC.
+STEPS OF VPC CREATE
+
+1)Click Create VPC.
+
+Select VPC only.
+
+Enter VPC name: My-VPC.
+
+Enter IPv4 CIDR: 10.0.0.0/16.
+
+Select tenancy: Default.
+
+Click Create VPC.
+
+Create a public subnet
+Open Subnets.
+
+2) Click Create subnet.
+
+Select your VPC.
+
+Enter subnet name: Public-Subnet.
+
+Enter CIDR: 10.0.1.0/24.
+
+Select an Availability Zone.
+
+Create subnet.
+
+Enable auto-assign public IPv4 address.
+
+3)Create a private subnet
+Click Create subnet.
+
+Select the same VPC.
+
+Enter name: Private-Subnet.
+
+Enter CIDR: 10.0.2.0/24.
+
+Select an Availability Zone.
+
+Create subnet.
+
+4)Create an Internet Gateway
+Open Internet Gateways.
+
+Click Create Internet Gateway.
+
+Attach it to your VPC.
+
+Configure route table
+Open Route Tables.
+
+Create a public route table.
+
+Associate the public subnet.
+
+Add route:
+
+
+text
+Destination: 0.0.0.0/0
+Target: Internet Gateway
