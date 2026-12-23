@@ -80,7 +80,7 @@ Open Subnets.
 
 Select your VPC.
 
-Enter subnet name: Public-Subnet.
+Enter subnet name: Sub1.
 
 Enter CIDR: 10.0.1.0/24.
 
@@ -95,7 +95,7 @@ Click Create subnet.
 
 Select the same VPC.
 
-Enter name: Private-Subnet.
+Enter name: Sub2.
 
 Enter CIDR: 10.0.2.0/24.
 
@@ -118,7 +118,6 @@ Create a public route table.
 Associate the public subnet.
 
 Add route:
-
 
 text
 Destination: 0.0.0.0/0
